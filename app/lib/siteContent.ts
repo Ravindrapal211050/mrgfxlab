@@ -9,7 +9,7 @@ export const SITE = {
   tagline: "We build the internet's next favourite brands.",
   description:
     "MrGFXLab India is a digital marketing and web development agency in Bhopal, India. We combine 3D, AI and engineering with bold design: websites and software, SEO, Google and Meta ads, branding, video editing and automation for brands across India and worldwide.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.mrgfxlab.com",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://mrgfxlab.in",
   email: "mrgfxlab@gmail.com",
   phones: ["+91 96172 89261", "+91 86400 54941"],
   whatsapp: "https://wa.me/919617289261",
