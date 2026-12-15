@@ -6,10 +6,11 @@ export type Theme = "dark" | "light";
 export const THEME_KEY = "mrgfx-theme";
 
 /**
- * Runs before first paint (inlined in <head>). The site always opens in dark;
- * light is used only if this visitor switched to it with the toggle before.
+ * Runs before first paint (inlined in <head>). Every visit opens in dark.
+ * A switch to light lasts only for the current tab (sessionStorage), and any
+ * choice saved by older versions in localStorage is cleared.
  */
-export const THEME_INIT_SCRIPT = `(function(){try{if(localStorage.getItem('${THEME_KEY}')==='light'){document.documentElement.setAttribute('data-theme','light')}}catch(e){}})()`;
+export const THEME_INIT_SCRIPT = `(function(){try{localStorage.removeItem('${THEME_KEY}');if(sessionStorage.getItem('${THEME_KEY}')==='light'){document.documentElement.setAttribute('data-theme','light')}}catch(e){}})()`;
 
 function read(): Theme {
   return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
@@ -28,7 +29,7 @@ export function useTheme(): Theme {
 export function setTheme(theme: Theme) {
   document.documentElement.setAttribute("data-theme", theme);
   try {
-    localStorage.setItem(THEME_KEY, theme);
+    sessionStorage.setItem(THEME_KEY, theme);
   } catch {
     /* storage unavailable */
   }
