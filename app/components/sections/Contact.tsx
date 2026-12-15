@@ -116,7 +116,7 @@ export default function Contact() {
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="grid gap-2 text-sm font-medium">
                   Your name *
-                  <input className="field" required minLength={2} maxLength={80} autoComplete="name" value={form.name} onChange={set("name")} placeholder="Aditi Verma" />
+                  <input className="field" required minLength={2} maxLength={80} autoComplete="name" value={form.name} onChange={set("name")} placeholder="Ravindra" />
                 </label>
                 <label className="grid gap-2 text-sm font-medium">
                   Email *

@@ -34,7 +34,7 @@ Playful, cartoon-style 3D on top of serious engineering.
 | 10 | Platforms | new |
 | 10b | Toolkit (marketing, video, design, AI, dev tools) | new |
 | 11 | FAQ (+ FAQPage JSON-LD for SEO) | new |
-| 12 | Contact with a hardened form | rebuilt |
+| 12 | Contact: form sends a formatted inquiry via WhatsApp or email (no server route) | rebuilt |
 | 13 | Footer | rebuilt |
 | — | Portfolio, Testimonials | **removed** |
 
@@ -71,21 +71,18 @@ Playful, cartoon-style 3D on top of serious engineering.
 | Layer | Measure |
 |---|---|
 | HTTP headers | CSP, HSTS (2 years, preload), X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, COOP; `X-Powered-By` removed |
-| Contact API | Zod schema validation and length limits; 10 KB body cap; JSON content-type required; same-origin check; honeypot field; minimum fill-time check (bots submit instantly); all values HTML-escaped before they go into the email (the old route allowed HTML injection) |
-| Rate limiting | Upstash Redis sliding window: 5 requests / 10 min per IP, plus 1 identical message per 10 min. Falls back to an in-memory limiter when Redis is not configured, which is per-instance only |
+| Contact | No server endpoint to attack: the form builds the message in the browser and hands it to WhatsApp or the visitor's mail app. Native validation, length limits and a honeypot field |
 | Errors | Generic messages to the client; details only in server logs |
 | Secrets | Only in environment variables; `.env.example` documents them |
 
 ## 7. Redis, caching and load balancing
 
-- **Redis (Upstash, serverless HTTP)** holds the shared state that has to be
-  identical on every server instance: rate-limit counters and duplicate
-  submission locks.
+- **Redis (Upstash, serverless HTTP)** is optional and ready for shared state
+  (future rate limits, counters). The health check reports its status.
 - **The page itself is cached at the CDN**, which is faster than any Redis
   lookup. Redis is used where shared state is actually needed, not to cache
   static HTML.
-- **Load balancing:** the app is stateless (all shared state lives in Redis),
-  so it scales horizontally behind any load balancer. On Netlify, the global
+- **Load balancing:** the app is stateless, so it scales horizontally behind any load balancer. On Vercel, the global
   CDN and autoscaled functions provide this automatically. For self-hosting,
   run N `next start` instances behind Nginx/ALB and point health checks at
   `GET /api/health`, which also reports Redis connectivity.
